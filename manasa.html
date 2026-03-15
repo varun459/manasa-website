@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manasa | Authentic South Indian & Chinese Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-red: #D32F2F;
+            --primary-yellow: #FFC107;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --bg-light: #fff9f0;
+            --bg-white: #ffffff;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* =========================================
+           ANIMATIONS
+           ========================================= */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+
+        .fade-in-up { opacity: 0; }
+        .fade-in-up.is-visible { animation: fadeUp 1s ease-out forwards; }
+        .delay-1 { animation-delay: 0.2s; }
+
+        /* =========================================
+           TYPOGRAPHY & UTILITIES
+           ========================================= */
+        h1, h2, h3 { color: var(--primary-red); margin-bottom: 15px; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; text-transform: uppercase; position: relative; }
+        .section-title::after { content: ''; width: 80px; height: 4px; background-color: var(--primary-yellow); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+        section { padding: 80px 5%; }
+
+        .btn { display: inline-block; padding: 12px 30px; background-color: var(--primary-yellow); color: var(--text-dark); text-decoration: none; font-weight: 600; border-radius: 50px; border: none; cursor: pointer; transition: var(--transition); font-size: 1.1rem; }
+        .btn:hover { background-color: var(--primary-red); color: var(--text-light); transform: translateY(-3px); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary-yellow); color: var(--primary-yellow); }
+        .btn-outline:hover { background-color: var(--primary-yellow); color: var(--text-dark); }
+
+        /* =========================================
+           HEADER & HERO
+           ========================================= */
+        header { position: sticky; top: 0; background-color: var(--bg-white); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow); z-index: 1000; }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--primary-red); text-decoration: none; }
+        .logo span { color: var(--primary-yellow); }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: var(--transition); }
+        nav a:hover { color: var(--primary-red); }
+
+        #hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80') center/cover fixed; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--text-light); padding: 0 20px; margin-top: -70px; position: relative; }
+        .hero-badge { background-color: var(--primary-yellow); color: var(--text-dark); padding: 8px 20px; border-radius: 30px; font-weight: 700; margin-bottom: 20px; display: inline-block; }
+        #hero h1 { font-size: 4.5rem; }
+        #hero h1 span { color: var(--primary-yellow); }
+        #hero p { font-size: 1.5rem; margin-bottom: 30px; max-width: 600px; }
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+        .scroll-down { position: absolute; bottom: 30px; left: 50%; color: var(--primary-yellow); font-size: 2.5rem; text-decoration: none; animation: bounce 2s infinite; }
+
+        /* =========================================
+           MENU SECTION (STATIC GALLERY)
+           ========================================= */
+        .menu-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; margin-top: 40px; }
+        .menu-category h3 { background-color: var(--primary-red); color: var(--text-light); padding: 10px 20px; border-radius: 5px; display: inline-block; margin-bottom: 20px; }
+        
+        .menu-item { background: var(--bg-white); padding: 15px; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 20px; display: flex; gap: 15px; align-items: center; transition: var(--transition); border-left: 5px solid var(--primary-yellow); }
+        .menu-item:hover { transform: translateY(-5px); border-left-color: var(--primary-red); }
+        .menu-item-img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+        .menu-item-details { flex-grow: 1; }
+        .menu-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 5px; }
+        .menu-item-title { font-weight: 600; font-size: 1.1rem; color: var(--text-dark); }
+        .menu-item-price { color: var(--primary-red); font-weight: 700; font-size: 1.1rem; }
+        .menu-item p { font-size: 0.85rem; color: #666; margin: 0; }
+
+        /* =========================================
+           NEW ORDER ONLINE SECTION
+           ========================================= */
+        #order { background-color: var(--bg-light); padding: 60px 5%; }
+        
+        .order-layout { display: grid; grid-template-columns: 55% 45%; gap: 40px; max-width: 1100px; margin: 0 auto; align-items: start; }
+        
+        /* Left: Vertical Scrollable Menu */
+        .menu-list-container { max-height: 650px; overflow-y: auto; padding-right: 15px; }
+        /* Custom Scrollbar for the list */
+        .menu-list-container::-webkit-scrollbar { width: 6px; }
+        .menu-list-container::-webkit-scrollbar-track { background: transparent; }
+        .menu-list-container::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        .menu-list-container::-webkit-scrollbar-thumb:hover { background: #999; }
+
+        .menu-list-item { background: var(--bg-white); border-radius: 12px; padding: 15px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.04); margin-bottom: 15px; border: 1px solid #f0f0f0; transition: var(--transition); }
+        .menu-list-item:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.08); transform: translateY(-2px); }
+        
+        .item-left { display: flex; align-items: center; gap: 15px; }
+        .item-list-img { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; border: 1px solid #eee; }
+        .item-info h4 { margin: 0; font-size: 1.1rem; color: #333; }
+        .item-info .price { color: var(--primary-red); font-weight: 700; margin-top: 5px; display: block; }
+        
+        /* Action Buttons */
+        .add-btn { background: var(--primary-red); color: white; border: none; padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; gap: 5px; }
+        .add-btn:hover { background: #b71c1c; }
+        
+        .qty-controls { display: flex; align-items: center; background: white; border: 1px solid var(--primary-red); border-radius: 20px; overflow: hidden; height: 36px; }
+        .qty-btn { background: none; border: none; color: var(--primary-red); font-weight: bold; width: 30px; height: 100%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .qty-btn:hover { background: #ffebee; }
+        .qty-val { font-weight: bold; color: var(--primary-red); width: 20px; text-align: center; font-size: 1rem; }
+
+        /* Right: Checkout Panel Form */
+        .checkout-panel { background: var(--bg-white); padding: 35px 30px; border-radius: 12px; box-shadow: 0 4px 25px rgba(0,0,0,0.06); position: sticky; top: 100px; border: 1px solid #f0f0f0; }
+        
+        .form-row { margin-bottom: 18px; }
+        .form-row.split { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.85rem; color: #555; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.95rem; background: #fafafa; transition: border 0.3s; font-family: 'Poppins', sans-serif; }
+        .form-control:focus { border-color: var(--primary-red); outline: none; background: white; }
+        textarea.form-control { resize: none; height: 80px; }
+
+        .total-section { display: flex; justify-content: space-between; align-items: center; margin: 30px 0 20px; padding-top: 20px; border-top: 1px dashed #ddd; }
+        .total-label { font-size: 1.2rem; font-weight: 700; color: #444; }
+        .total-amount { font-size: 1.8rem; font-weight: 700; color: var(--primary-red); }
+
+        .btn-confirm { width: 100%; padding: 16px; font-size: 1.1rem; font-weight: bold; border-radius: 8px; border: none; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-confirm:not(.disabled) { background: #ff6b6b; color: white; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+        .btn-confirm:not(.disabled):hover { background: var(--primary-red); transform: translateY(-2px); }
+        .btn-confirm.disabled { background: #f2a4a4; color: white; cursor: not-allowed; opacity: 0.7; }
+        
+        .empty-cart-msg { text-align: center; color: var(--primary-red); font-size: 0.85rem; margin-top: 12px; font-weight: 500; }
+
+        /* =========================================
+           ADMIN & FOOTER
+           ========================================= */
+        .admin-btn { position: fixed; bottom: 20px; right: 20px; background-color: #666; color: white; border: none; border-radius: 5px; padding: 8px 12px; cursor: pointer; opacity: 0.5; z-index: 1000; }
+        .admin-btn:hover { opacity: 1; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 400px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+        #adminDashboard { display: none; padding: 100px 5%; min-height: 100vh; background: white; position: absolute; top: 0; left: 0; width: 100%; z-index: 1500; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: var(--primary-red); color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+
+        footer { background-color: var(--text-dark); color: var(--text-light); padding: 40px 5% 20px; text-align: center; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .order-layout { grid-template-columns: 1fr; }
+            .checkout-panel { position: static; margin-top: 20px; }
+            .menu-list-container { max-height: 400px; }
+        }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; }
+            #hero h1 { font-size: 3rem; }
+            .form-row.split { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">Manasa <span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#order">Order Online</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div class="fade-in-up">
+            <div class="hero-badge">⭐ Rated #1 in Hyderabad</div>
+            <h1>Welcome to <span>Manasa</span></h1>
+            <p>A Symphony of Authentic South Indian & Vibrant Chinese Flavors</p>
+            <div class="hero-buttons">
+                <a href="#order" class="btn">Order Now</a>
+                <a href="#menu" class="btn btn-outline">View Menu</a>
+            </div>
+        </div>
+        <a href="#menu" class="scroll-down">↓</a>
+    </section>
+
+    <section id="menu">
+        <div class="fade-in-up">
+            <h2 class="section-title">Our Speciality Menu</h2>
+            <div class="menu-container">
+                <div class="menu-category">
+                    <h3>South Indian Delights</h3>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc0?auto=format&fit=crop&w=150&q=80" alt="Dosa" class="menu-item-img">
+                        <div class="menu-item-details">
+                            <div class="menu-item-header"><span class="menu-item-title">Masala Dosa</span><span class="menu-item-price">₹120</span></div>
+                            <p>Crispy rice crepe with spiced potato curry.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f39ce9b1?auto=format&fit=crop&w=150&q=80" alt="Idli" class="menu-item-img">
+                        <div class="menu-item-details">
+                            <div class="menu-item-header"><span class="menu-item-title">Idli Sambar</span><span class="menu-item-price">₹80</span></div>
+                            <p>Soft steamed rice cakes served with hot sambar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Sizzling Chinese</h3>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=150&q=80" alt="Noodles" class="menu-item-img">
+                        <div class="menu-item-details">
+                            <div class="menu-item-header"><span class="menu-item-title">Hakka Noodles</span><span class="menu-item-price">₹160</span></div>
+                            <p>Wok-tossed noodles with fresh vegetables.</p>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <img src="https://images.unsplash.com/photo-1625398407796-a29b2ff11a8a?auto=format&fit=crop&w=150&q=80" alt="Manchurian" class="menu-item-img">
+                        <div class="menu-item-details">
+                            <div class="menu-item-header"><span class="menu-item-title">Veg Manchurian</span><span class="menu-item-price">₹180</span></div>
+                            <p>Crispy veggie balls in tangy soy-based sauce.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order">
+        <h2 class="section-title">Order Online</h2>
+        
+        <div class="order-layout fade-in-up">
+            
+            <div class="menu-list-container" id="orderMenuList">
+                </div>
+
+            <div class="checkout-panel">
+                <form id="checkoutForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="custName" class="form-control" placeholder="Enter your name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row split">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="custPhone" class="form-control" placeholder="9876543210" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select id="payMethod" class="form-control">
+                                <option value="Cash on Delivery">Cash on Delivery</option>
+                                <option value="UPI">UPI</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <textarea id="custAddress" class="form-control" placeholder="Enter your complete address..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="total-section">
+                        <span class="total-label">Grand Total:</span>
+                        <span class="total-amount" id="grandTotalDisplay">₹0</span>
+                    </div>
+
+                    <button type="submit" class="btn-confirm disabled" id="confirmOrderBtn" disabled>
+                        <span>🛒</span> Confirm Order Now
+                    </button>
+                    <p class="empty-cart-msg" id="cartMsg">Please add items to your cart first.</p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Manasa Restaurant. All rights reserved.</p>
+    </footer>
+
+    <button class="admin-btn" onclick="document.getElementById('loginModal').style.display='flex'">Admin</button>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="document.getElementById('loginModal').style.display='none'">&times;</span>
+            <h3 style="text-align: center;">Admin Login</h3>
+            <input type="text" id="adminUser" class="form-control" placeholder="Username (admin)" style="margin-bottom:10px;">
+            <input type="password" id="adminPass" class="form-control" placeholder="Password (manasa123)" style="margin-bottom:10px;">
+            <button class="btn" style="width: 100%;" onclick="handleLogin()">Login</button>
+        </div>
+    </div>
+
+    <div id="adminDashboard">
+        <div style="display:flex; justify-content:space-between; margin-bottom: 20px;">
+            <h2>Admin Orders Dashboard</h2>
+            <div>
+                <button class="btn" onclick="clearOrders()" style="background:var(--primary-red); color:white;">Clear Orders</button>
+                <button class="btn" onclick="location.reload()">Exit</button>
+            </div>
+        </div>
+        <div style="overflow-x: auto;">
+            <table id="ordersTable">
+                <thead><tr><th>Time</th><th>Name</th><th>Phone</th><th>Address</th><th>Items Ordered</th><th>Total</th><th>Pay</th></tr></thead>
+                <tbody id="ordersTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Scroll Animations ---
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // --- 2. Dynamic Order Menu & Cart Logic ---
+        
+        // Data mimicking your screenshot
+        const orderItems = [
+            { id: 'i1', name: 'Masala Dosa', price: 120, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc0?auto=format&fit=crop&w=150&q=80' },
+            { id: 'i2', name: 'Idli Sambar', price: 80, img: 'https://images.unsplash.com/photo-1589301760014-d929f39ce9b1?auto=format&fit=crop&w=150&q=80' },
+            { id: 'i3', name: 'Veg Manchurian', price: 180, img: 'https://images.unsplash.com/photo-1625398407796-a29b2ff11a8a?auto=format&fit=crop&w=150&q=80' },
+            { id: 'i4', name: 'Hakka Noodles', price: 160, img: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=150&q=80' },
+            { id: 'i5', name: 'Paneer Butter Masala', price: 220, img: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc0?auto=format&fit=crop&w=150&q=80' },
+            { id: 'i6', name: 'Veg Biryani', price: 200, img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=150&q=80' }
+        ];
+
+        let cart = {};
+
+        // Renders the list items and swaps the Add button to a quantity selector based on state
+        function renderOrderMenu() {
+            const listContainer = document.getElementById('orderMenuList');
+            
+            listContainer.innerHTML = orderItems.map(item => {
+                const currentQty = cart[item.id]?.quantity || 0;
+                
+                // If 0, show '+ Add', else show '- qty +'
+                const buttonHtml = currentQty === 0 
+                    ? `<button type="button" class="add-btn" onclick="updateCart('${item.id}', 1)">+ Add</button>`
+                    : `<div class="qty-controls">
+                           <button type="button" class="qty-btn" onclick="updateCart('${item.id}', -1)">-</button>
+                           <span class="qty-val">${currentQty}</span>
+                           <button type="button" class="qty-btn" onclick="updateCart('${item.id}', 1)">+</button>
+                       </div>`;
+
+                return `
+                    <div class="menu-list-item">
+                        <div class="item-left">
+                            <img src="${item.img}" alt="${item.name}" class="item-list-img">
+                            <div class="item-info">
+                                <h4>${item.name}</h4>
+                                <span class="price">₹${item.price}</span>
+                            </div>
+                        </div>
+                        <div class="item-action">
+                            ${buttonHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updateCheckoutPanel();
+        }
+
+        // Handles adding/subtracting items
+        function updateCart(id, change) {
+            const itemDef = orderItems.find(i => i.id === id);
+            
+            if (!cart[id]) {
+                cart[id] = { name: itemDef.name, price: itemDef.price, quantity: 0 };
+            }
+            
+            cart[id].quantity += change;
+
+            if (cart[id].quantity <= 0) {
+                delete cart[id];
+            }
+            
+            renderOrderMenu(); // Re-render the left side to update buttons
+        }
+
+        // Updates the Grand Total and disables/enables the Submit button
+        function updateCheckoutPanel() {
+            let total = 0;
+            let totalItemsCount = 0;
+            
+            for (let id in cart) {
+                total += cart[id].price * cart[id].quantity;
+                totalItemsCount += cart[id].quantity;
+            }
+
+            document.getElementById('grandTotalDisplay').textContent = `₹${total}`;
+
+            const submitBtn = document.getElementById('confirmOrderBtn');
+            const msg = document.getElementById('cartMsg');
+
+            if (totalItemsCount > 0) {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('disabled');
+                msg.style.display = 'none';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('disabled');
+                msg.style.display = 'block';
+            }
+        }
+
+        // --- 3. Checkout Submission (Saves to Admin localStorage) ---
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (Object.keys(cart).length === 0) return;
+
+            // Format items for the admin panel: "Masala Dosa (x2), Veg Biryani (x1)"
+            const dishString = Object.values(cart)
+                .map(item => `${item.name} (x${item.quantity})`)
+                .join(', ');
+
+            const newOrder = {
+                timestamp: new Date().toLocaleString(),
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                address: document.getElementById('custAddress').value,
+                dishName: dishString, 
+                total: document.getElementById('grandTotalDisplay').textContent.replace('₹', ''),
+                payment: document.getElementById('payMethod').value
+            };
+
+            let orders = JSON.parse(localStorage.getItem('manasaOrders')) || [];
+            orders.push(newOrder);
+            localStorage.setItem('manasaOrders', JSON.stringify(orders));
+
+            alert('🎉 Order confirmed! Total: ₹' + newOrder.total);
+            
+            // Reset everything
+            this.reset();
+            cart = {};
+            renderOrderMenu(); 
+        });
+
+        // Initialize the menu on page load
+        renderOrderMenu();
+
+        // --- 4. Admin Login Logic ---
+        function handleLogin() {
+            if (document.getElementById('adminUser').value === 'admin' && document.getElementById('adminPass').value === 'manasa123') {
+                document.getElementById('loginModal').style.display = 'none';
+                document.body.style.overflow = 'hidden';
+                document.getElementById('adminDashboard').style.display = 'block';
+                renderAdminOrders();
+            } else {
+                alert("Invalid Credentials");
+            }
+        }
+
+        function renderAdminOrders() {
+            const tbody = document.getElementById('ordersTableBody');
+            const orders = JSON.parse(localStorage.getItem('manasaOrders')) || [];
+            
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No orders found.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.reverse().map(o => `
+                <tr>
+                    <td>${o.timestamp}</td>
+                    <td>${o.name}</td>
+                    <td>${o.phone}</td>
+                    <td>${o.address}</td>
+                    <td>${o.dishName}</td>
+                    <td style="font-weight:bold; color:var(--primary-red);">₹${o.total}</td>
+                    <td>${o.payment}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearOrders() {
+            if(confirm('Delete all orders?')) {
+                localStorage.removeItem('manasaOrders');
+                renderAdminOrders();
+            }
+        }
+    </script>
+</body>
+</html>
